@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PERSOL Create — Monthly Advisory Brief (Oct–Nov 2026)</title>
+<style>
+  :root{
+    --bg:#eaebe6;
+    --paper:#faf8f4;
+    --card:#ffffff;
+    --ink:#161d26;
+    --ink-2:#3d4d5c;
+    --ink-3:#6b7a86;
+    --line:#dcd5c9;
+    --teal:#12595c;
+    --teal-soft:#eaf3f3;
+    --green:#18794e;
+    --green-bg:#eaf7f0;
+    --amber:#9a5b08;
+    --amber-bg:#fef6e6;
+    --amber-border:#f2d49b;
+    --red:#b42318;
+    --red-bg:#fef0ee;
+    --red-border:#f7c5be;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    line-height:1.42;
+    padding:20px 14px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    max-width:1180px;
+    margin:0 auto;
+    background:var(--paper);
+    border:1px solid var(--line);
+    box-shadow:0 12px 36px rgba(22,29,38,.10);
+    padding:26px 32px 22px;
+  }
+
+  /* Header */
+  .hdr{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:16px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:10px;
+    margin-bottom:14px;
+    flex-wrap:wrap;
+  }
+  .eyebrow{
+    font-size:10.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--teal);
+    font-weight:700;
+    margin-bottom:3px;
+  }
+  h1{
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    font-size:25px;
+    line-height:1.15;
+    letter-spacing:-.01em;
+    color:var(--ink);
+  }
+  .meta-right{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .meta-line{
+    font-size:12px;
+    color:var(--ink-2);
+    text-align:right;
+  }
+  .meta-line strong{color:var(--ink)}
+  .print-btn{
+    background:var(--teal);
+    color:#fff;
+    border:none;
+    border-radius:4px;
+    padding:6px 11px;
+    font-size:11.5px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .print-btn:hover{opacity:.9}
+
+  /* Section titles */
+  .sec-title{
+    font-size:10.5px;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--teal);
+    font-weight:700;
+    margin-bottom:7px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .sec-title::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  /* Top 4 Executive Summary cards */
+  .exec-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .exec-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-top:3px solid var(--teal);
+    border-radius:4px;
+    padding:9px 11px;
+  }
+  .exec-card.warn{border-top-color:var(--amber)}
+  .exec-card.crit{border-top-color:var(--red)}
+  .exec-card h3{
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--ink);
+    margin-bottom:4px;
+  }
+  .exec-card p{
+    font-size:11.5px;
+    color:var(--ink-2);
+    line-height:1.38;
+  }
+
+  /* Main 2-column grid */
+  .main-grid{
+    display:grid;
+    grid-template-columns:1.05fr 1fr;
+    gap:16px;
+    margin-bottom:13px;
+  }
+
+  /* Status badges */
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    font-size:10.5px;
+    font-weight:700;
+    padding:2px 7px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .badge::before{
+    content:"";
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    display:inline-block;
+  }
+  .b-yellow{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border)}
+  .b-yellow::before{background:var(--amber)}
+  .b-red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)}
+  .b-red::before{background:var(--red)}
+  .b-green{background:var(--green-bg);color:var(--green);border:1px solid #b5e3ca}
+  .b-green::before{background:var(--green)}
+
+  /* Workstream table */
+  .ws-table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .ws-table th{
+    text-align:left;
+    font-size:10px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-3);
+    background:#f4f1ea;
+    padding:6px 9px;
+    border-bottom:1px solid var(--line);
+  }
+  .ws-table td{
+    padding:7px 9px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+    font-size:11.3px;
+    color:var(--ink-2);
+    line-height:1.35;
+  }
+  .ws-table tr:last-child td{border-bottom:none}
+  .ws-name{font-weight:700;color:var(--ink);display:block;margin-bottom:3px;font-size:11.7px}
+  .ws-next{color:var(--teal);font-weight:600}
+
+  /* Performance Evaluation */
+  .score-strip{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:6px;
+    margin-bottom:9px;
+  }
+  .score-pill{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:6px 7px;
+  }
+  .score-pill .dim{
+    font-size:10.3px;
+    font-weight:700;
+    color:var(--ink);
+    line-height:1.25;
+    margin-bottom:4px;
+  }
+  .eval-cols{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .eval-box{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:9px 11px;
+  }
+  .eval-box.good{border-left:3px solid var(--green)}
+  .eval-box.bad{border-left:3px solid var(--amber)}
+  .eval-box h4{
+    font-size:11.5px;
+    font-weight:700;
+    margin-bottom:5px;
+    color:var(--ink);
+  }
+  .eval-box.good h4{color:var(--green)}
+  .eval-box.bad h4{color:var(--amber)}
+  .eval-box ul{list-style:none}
+  .eval-box li{
+    position:relative;
+    padding-left:11px;
+    font-size:11.1px;
+    color:var(--ink-2);
+    line-height:1.34;
+    margin-bottom:5px;
+  }
+  .eval-box li:last-child{margin-bottom:0}
+  .eval-box li::before{
+    content:"•";
+    position:absolute;
+    left:0;
+    top:0;
+    color:var(--ink-3);
+    font-weight:700;
+  }
+  .eval-box li strong{color:var(--ink)}
+
+  /* Bottom band: Asks & Decisions */
+  .bottom-grid{
+    display:grid;
+    grid-template-columns:1.25fr .95fr;
+    gap:14px;
+    border-top:2px solid var(--ink);
+    padding-top:11px;
+  }
+  .ask-list{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:7px 12px;
+  }
+  .ask-item{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:6px 9px;
+    font-size:11.1px;
+    color:var(--ink-2);
+    line-height:1.33;
+  }
+  .ask-item.crit{
+    border-left:3px solid var(--red);
+    background:#fffbfa;
+  }
+  .ask-item b{
+    display:block;
+    font-size:11.2px;
+    color:var(--ink);
+    margin-bottom:2px;
+  }
+  .dec-box{
+    background:#f4f1ea;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:8px 11px;
+    font-size:11px;
+    color:var(--ink-2);
+    line-height:1.36;
+  }
+  .dec-box p{margin-bottom:4px}
+  .dec-box p:last-child{margin-bottom:0}
+  .dec-box strong{color:var(--ink)}
+
+  .ftr{
+    margin-top:10px;
+    padding-top:7px;
+    border-top:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    font-size:10.3px;
+    color:var(--ink-3);
+    flex-wrap:wrap;
+  }
+
+  @media (max-width:980px){
+    .exec-grid,.main-grid,.bottom-grid,.eval-cols,.ask-list{grid-template-columns:1fr}
+    .score-strip{grid-template-columns:repeat(2,1fr)}
+    .meta-line{text-align:left}
+  }
+  @media print{
+    @page{size:A4 landscape;margin:7mm}
+    body{background:#fff;padding:0}
+    .page{max-width:none;border:none;box-shadow:none;padding:0}
+    .print-btn{display:none}
+    .exec-grid{grid-template-columns:repeat(4,1fr)}
+    .main-grid{grid-template-columns:1.05fr 1fr}
+    .bottom-grid{grid-template-columns:1.25fr .95fr}
+    .eval-cols{grid-template-columns:1fr 1fr}
+    .ask-list{grid-template-columns:1fr 1fr}
+    .score-strip{grid-template-columns:repeat(5,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="hdr">
+    <div>
+      <div class="eyebrow">PERSOL Create · Technical Advisory Brief</div>
+      <h1>Monthly Executive Report — October–November 2026</h1>
+    </div>
+    <div class="meta-right">
+      <div class="meta-line">
+        <strong>To:</strong> Joel (Advisory Sponsor) &nbsp;·&nbsp; <strong>From:</strong> Theng Hui (External Technical Advisor)<br>
+        <strong>Period:</strong> 1 Oct – 30 Nov 2026 &nbsp;·&nbsp; <strong>Prepared:</strong> 1 Dec 2026
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <!-- EXECUTIVE SUMMARY -->
+  <div class="sec-title">1. Executive Summary (30-Second Read)</div>
+  <section class="exec-grid">
+    <div class="exec-card">
+      <h3>Prototyping &amp; Training Momentum</h3>
+      <p>Fixed key Stage 1 blockers (<strong>Zul</strong> onboarded in MY, Growth Signal toggle restored, outreach simplified), demoed Stage 3–4 prototypes, tested SerpAPI + decision-model spikes, and trained <strong>~20 pax</strong> (30 Nov).</p>
+    </div>
+    <div class="exec-card warn">
+      <h3>Closure &amp; Product Stitching Gap</h3>
+      <p>31 Oct Stage 1–2 aim passed with Stage 2 Job Order Banding, summary readability, Stage 1 Gate C, and JobStreet freshness still open. <strong>Product Lead is not yet in place</strong> to stitch all pieces together.</p>
+    </div>
+    <div class="exec-card warn">
+      <h3>R&amp;D Cost &amp; Ground-Truth Gap</h3>
+      <p><strong>No proper R&amp;D expense tracking yet</strong> for AI engine development (dual-model spikes hit <strong>$1.01–$1.60/run</strong>), and Stage 4 still compares AI-vs-AI on 1 sample instead of <strong>Zul</strong>'s pre/post-call labels.</p>
+    </div>
+    <div class="exec-card crit">
+      <h3>Critical Risk: LinkedIn ToS &amp; PDPA</h3>
+      <p>Sharing one <strong>RPS+</strong> seat across two laptops triggered a live LinkedIn warning (11 Nov). Warned-seat reset, PII masking, and Malaysia PDPA controls must lock before scaling 1 → ~5 consultants.</p>
+    </div>
+  </section>
+
+  <!-- MAIN BODY -->
+  <div class="main-grid">
+
+    <!-- LEFT: WORKSTREAM STATUS -->
+    <section>
+      <div class="sec-title">2. Workstream Status (Yellow = Ongoing · Red = Critical Only)</div>
+      <table class="ws-table">
+        <thead>
+          <tr>
+            <th style="width:28%">Workstream</th>
+            <th style="width:19%">Status</th>
+            <th>Oct–Nov Position &amp; Next Step</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="ws-name">Stage 1: Lead Intelligence</span></td>
+            <td><span class="badge b-yellow">In progress</span></td>
+            <td>Growth Signal toggle fixed (21 Oct); cold-call script simplified (D-021); raw batches pushed to <strong>Zul</strong> (D-020); 3-group prompts running. Gate C openness (D-018), ratings (D-024), JobStreet freshness &amp; bill-backed cost (D-013) ongoing. <span class="ws-next">Next:</span> Close gaps with Zul/Joel &amp; baseline cost.</td>
+          </tr>
+          <tr>
+            <td><span class="ws-name">Stage 2: Call &amp; Client Intel</span></td>
+            <td><span class="badge b-yellow">In progress</span></td>
+            <td>Deferred Neo4j (D-023); aligned on <strong>Job Order Banding</strong> + multi-channel Client Intel + batch WhatsApp/email (D-025) &amp; mobile web (D-022). Post-call summary flagged lengthy/hard to scan; banding not yet verified. <span class="ws-next">Next:</span> Demo scannable summary &amp; lock banding rubric.</td>
+          </tr>
+          <tr>
+            <td><span class="ws-name">Stage 3–4: Strategy &amp; Sourcing</span></td>
+            <td><span class="badge b-yellow">In progress (POC)</span></td>
+            <td>HTML + engine mockups demoed; <code>deal breaker</code> renamed <code>essential</code> + code-weighted scoring (D-027); SerpAPI yielded ~29–30 profiles (~10 LinkedIn overlap, 20 Nov). Dual-model runs hit $1.01–$1.60/run. <span class="ws-next">Next:</span> Benchmark vs. Zul labels; test cheap explanations &amp; Google Grounded Search.</td>
+          </tr>
+          <tr>
+            <td><span class="ws-name">Data Governance, ToS &amp; PDPA</span></td>
+            <td><span class="badge b-red">Critical</span></td>
+            <td>Live LinkedIn <strong>RPS+</strong> sharing warning (11 Nov); aligned on zero sharing &amp; URL-only storage (D-026); auto-tuning deferred (D-019). Warned-seat reset, PII masking, Malaysia PDPA laptop controls &amp; halting bot-messaging ideas (20 Nov) pending. <span class="ws-next">Next:</span> Immediate seat reset &amp; PDPA/PII gate.</td>
+          </tr>
+          <tr>
+            <td><span class="ws-name">Product, Ops &amp; Capability</span></td>
+            <td><span class="badge b-yellow">In progress</span></td>
+            <td>1 active pilot consultant (<strong>Zul</strong> in MY; scaling toward ~5); release-notes channel active; <strong>30 Nov 4h AI training (~20 pax)</strong> delivered. <strong>Product Lead not yet on board</strong> to stitch pieces; R&amp;D cost tracking &amp; BI scope open. <span class="ws-next">Next:</span> Assign Product Lead &amp; assess Workshop #2.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- RIGHT: AI TEAM PERFORMANCE EVALUATION -->
+    <section>
+      <div class="sec-title">3. AI Team Performance Evaluation (Oct–Nov 2026)</div>
+
+      <div class="score-strip">
+        <div class="score-pill">
+          <div class="dim">Prototyping &amp; R&amp;D</div>
+          <span class="badge b-green">Strong</span>
+        </div>
+        <div class="score-pill">
+          <div class="dim">Escalation Fixes</div>
+          <span class="badge b-yellow">Good, reactive</span>
+        </div>
+        <div class="score-pill">
+          <div class="dim">Stitching &amp; Closure</div>
+          <span class="badge b-yellow">Ongoing gaps</span>
+        </div>
+        <div class="score-pill">
+          <div class="dim">Validation &amp; R&amp;D Cost</div>
+          <span class="badge b-yellow">Needs rigor</span>
+        </div>
+        <div class="score-pill">
+          <div class="dim">ToS &amp; PDPA Discipline</div>
+          <span class="badge b-red">Critical</span>
+        </div>
+      </div>
+
+      <div class="eval-cols">
+        <div class="eval-box good">
+          <h4>What Went Well</h4>
+          <ul>
+            <li><strong>Fast prototyping &amp; spikes:</strong> Built Stage 3–4 prototypes drawing stakeholder enthusiasm; quickly ran SerpAPI (~29–30 profiles) and decision-model spikes in Nov.</li>
+            <li><strong>Responsive to escalations:</strong> Fixed disabled Growth Signal toggle (21 Oct), simplified cold-call script (D-021), pushed raw outputs to <strong>Zul</strong> (D-020), and pivoted off RPS+ sharing (D-026).</li>
+            <li><strong>Coachable on complexity:</strong> Accepted guidance to defer Neo4j (D-023) and auto-tuning (D-019), and adopt code-weighted criteria (D-027).</li>
+            <li><strong>Training engagement:</strong> ~20 team members completed the 4-hour <em>Practical AI</em> training on 30 Nov (<em>Brief → Context → Draft → Verify → Ship</em>).</li>
+          </ul>
+        </div>
+        <div class="eval-box bad">
+          <h4>What Did Not Go Well</h4>
+          <ul>
+            <li><strong>Premature pivot past Stage 1–2:</strong> Shifted focus to Stage 3–4 mockups while Stage 2 Job Order Banding, Gate C, and JobStreet freshness remained unfinished.</li>
+            <li><strong>Product Lead missing:</strong> Advisor observation — <strong>Product Lead is not yet here to stitch all the pieces together</strong> across AI spikes, UI, and consultant flow.</li>
+            <li><strong>AI-vs-AI without Zul's ground truth:</strong> Stage 4 checked only 1–3 profiles on 1 sample without pulling <strong>Zul</strong>'s called-candidate list; Stage 2 UX issues surfaced late.</li>
+            <li><strong>No proper R&amp;D expense tracking yet:</strong> Cumulative AI engine build/spiking spend is untracked; dual-model runs hit <strong>$1.01–$1.60/run</strong>; D-013 lacks bill-backed baseline.</li>
+            <li><strong>Hygiene &amp; compliance blind spots:</strong> Live RPS+ warning (11 Nov), risky LinkedIn messaging-agent ideation (20 Nov), unverified PII/PDPA, and no 20 Nov pre-call doc.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- BOTTOM: SPONSOR ASKS & DECISIONS -->
+  <div class="bottom-grid">
+    <section>
+      <div class="sec-title">4. Immediate Sponsor Asks &amp; December Priorities</div>
+      <div class="ask-list">
+        <div class="ask-item crit">
+          <b>1. Lock RPS+ Hygiene &amp; PDPA Gate (Critical)</b>
+          Confirm warned seat logout/reset, ban seat sharing &amp; LinkedIn messaging bots, enforce PII masking, and standardize Stage 4 on SERP X-Ray + Chrome extension.
+        </div>
+        <div class="ask-item">
+          <b>2. Assign Product Lead to Stitch Stage 1–4</b>
+          Confirm interim/permanent Product Lead ownership to close Stage 1–2 (scannable summary, Job Order Banding, JobStreet freshness) before Stage 3–4 build.
+        </div>
+        <div class="ask-item">
+          <b>3. Institute Proper AI R&amp;D Expense Tracking</b>
+          Track cumulative AI engine R&amp;D spend by spike/model alongside Stage 1 unit cost (D-013), and move Stage 4 explanations onto a &lt;$0.05–$0.10/run cheap model.
+        </div>
+        <div class="ask-item">
+          <b>4. Mandate Zul Ground-Truth Benchmarks</b>
+          Require <strong>Zul</strong>'s pre-call CV scores and post-call shortlists on ≥2–3 real jobs before selecting Stage 4 models; follow up on 30-day plans / Workshop #2 (Eval).
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-title">5. Key Oct–Nov Decisions (D-014 – D-028)</div>
+      <div class="dec-box">
+        <p><strong>Governance (D-014–017):</strong> Percy named central AI validator; Joel drives Wed reviews; Stage 1 prioritized end-to-end.</p>
+        <p><strong>Stage 1 (D-018, 020–021, 024):</strong> Agency openness separated from hiring demand; direct raw validation with <strong>Zul</strong> &amp; release-notes channel; simplified internal-DB cold-call talking points; grouped rating prompt tests.</p>
+        <p><strong>Stage 2 &amp; Feedback (D-019, 022–023, 025):</strong> Deferred auto-prompt tuning (LangFuse + staging DB); Option 3 mobile web WhatsApp; deferred Neo4j to target <strong>Job Order Banding</strong> &amp; multi-channel Client Intel; separated capture from batch AI.</p>
+        <p><strong>Stage 3–4 &amp; Training (D-026–028):</strong> Banned RPS+ sharing; pivoted to SERP / Chrome extension / URL storage + code-weighted criteria (<code>essential</code> / <code>must-have</code> / <code>good-to-have</code>); delivered 30 Nov 4h AI training (~20 pax).</p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="ftr">
+    <span><strong>Basis:</strong> 1 Oct–20 Nov AI-team sessions, 6 Oct sponsor sync, Joel WhatsApp (22/26 Oct), and 30 Nov training (~20 pax).</span>
+    <span>Reported metrics and unit costs have not been independently audited from underlying billing exports or DB logs.</span>
+  </footer>
+
+</div>
+</body>
+</html>
