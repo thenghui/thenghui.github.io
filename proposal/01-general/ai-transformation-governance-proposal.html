@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Qinity — Enterprise AI Transformation &amp; Governance Proposal</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 9mm 12mm;
+    }
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --line: #e2e8f0;
+      --surface: #f8fafc;
+      --accent: #0f766e;
+      --accent-bg: #f0fdfa;
+      --accent-line: #99f6e4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 8.6pt;
+      line-height: 1.38;
+      color: var(--ink);
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: 100%;
+      max-width: 186mm;
+      margin: 0 auto;
+    }
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 9px;
+    }
+    .eyebrow {
+      font-size: 7.4pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    h1 {
+      font-size: 14.5pt;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .meta {
+      text-align: right;
+      font-size: 7.6pt;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .meta strong { color: var(--ink); }
+
+    /* Lead */
+    .lead {
+      font-size: 8.4pt;
+      color: var(--muted);
+      margin-bottom: 9px;
+    }
+    .lead strong { color: var(--ink); }
+
+    /* Vision Strip */
+    .vision {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 7px;
+    }
+    .vision-card {
+      border-left: 2.5px solid var(--accent);
+      background: var(--accent-bg);
+      padding: 5px 8px;
+      border-radius: 0 4px 4px 0;
+    }
+    .vision-title {
+      font-size: 7.5pt;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 1px;
+    }
+    .vision-card p {
+      font-size: 7.5pt;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    /* Pillars */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 13px;
+    }
+    .pillar {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 5px;
+      padding: 6px 8px;
+    }
+    .pillar-title {
+      font-size: 7.8pt;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .pillar p {
+      font-size: 7.4pt;
+      color: var(--muted);
+      line-height: 1.32;
+    }
+
+    /* Section */
+    section { margin-bottom: 13px; }
+    section:last-of-type { margin-bottom: 9px; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+    h2 {
+      font-size: 9.2pt;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .sec-tag {
+      font-size: 7.3pt;
+      color: var(--subtle);
+      font-weight: 600;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8pt;
+    }
+    th, td {
+      text-align: left;
+      padding: 4.5px 7px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+      font-size: 7.2pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+    .num {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .bold { font-weight: 700; color: var(--ink); }
+    .muted { color: var(--muted); font-size: 7.5pt; }
+
+    /* Rate Comparison Strip */
+    .rate-strip {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 1fr;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+    .rate-box {
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 5px 8px;
+      background: var(--surface);
+    }
+    .rate-box.highlight {
+      border-color: var(--accent-line);
+      background: var(--accent-bg);
+    }
+    .rate-label {
+      font-size: 6.9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .rate-box.highlight .rate-label { color: var(--accent); }
+    .rate-val {
+      font-size: 11.5pt;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      margin-top: 1px;
+    }
+    .rate-box.highlight .rate-val { color: var(--accent); }
+    .rate-sub {
+      font-size: 7pt;
+      color: var(--muted);
+    }
+    .strike {
+      text-decoration: line-through;
+      color: var(--subtle);
+      font-weight: 500;
+    }
+
+    /* Callout notes */
+    .note-line {
+      font-size: 7.4pt;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+    .note-line strong { color: var(--ink); }
+
+    /* QCode compact box */
+    .qcode-box {
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 6px 9px;
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 10px;
+      font-size: 7.6pt;
+    }
+    .qcode-box ul {
+      list-style: none;
+      display: grid;
+      gap: 2px;
+    }
+    .qcode-box li strong { color: var(--ink); }
+
+    /* Footer / Signatures */
+    .footer-grid {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      font-size: 7.5pt;
+    }
+    .sig-box {
+      display: grid;
+      gap: 6px;
+    }
+    .sig-title {
+      font-weight: 700;
+      font-size: 7.8pt;
+      color: var(--ink);
+    }
+    .sig-line {
+      border-bottom: 1px solid #94a3b8;
+      height: 44px;
+    }
+    .sig-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--subtle);
+      font-size: 7pt;
+    }
+    .terms-mini {
+      font-size: 7pt;
+      color: var(--subtle);
+      margin-top: 6px;
+      line-height: 1.32;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div>
+        <div class="eyebrow">Qinity × [Client Organisation] · Executive Proposal</div>
+        <h1>Enterprise AI Transformation &amp; Governance</h1>
+      </div>
+      <div class="meta">
+        <div><strong>Prepared for:</strong> [Client Name] Leadership</div>
+        <div><strong>Date:</strong> [DD Month YYYY] &nbsp;|&nbsp; <strong>Horizon:</strong> 6+ Months (OPEX)</div>
+      </div>
+    </header>
+
+    <p class="lead">
+      Unlike isolated prompting workshops, this dual-track engagement pairs <strong>Bottom-Up individual capability upskilling &amp; reskilling (Track 1)</strong> with <strong>Top-Down enterprise AI readiness (Track 2)</strong>—delivering governed workflows and organisational intelligence under an agile OPEX retainer, unified by <strong>QCode AI Gateway</strong> (qcode.qinity.my).
+    </p>
+
+    <div class="vision">
+      <div class="vision-card">
+        <div class="vision-title">Bottom-Up · Individual Capability</div>
+        <p>Upskill and reskill teams across roles to apply AI safely in daily work—cutting manual prep, review, and rework.</p>
+      </div>
+      <div class="vision-card">
+        <div class="vision-title">Top-Down · Enterprise AI Readiness</div>
+        <p>Embed AI workflows, shared organisational knowledge, and guardrails under a flexible OPEX retainer (min. 6 months).</p>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-title">1. Multi-Model Routing</div>
+        <p>Unified access across frontier (Claude, GPT, Gemini) and open-weight models so teams never stall or lock into one provider.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-title">2. Enterprise Governance &amp; Masking</div>
+        <p>B2B master console with team permissions, per-user keys, audit logs, 1-click offboarding &amp; auto-masking of NRICs/PII.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-title">3. Token Economics &amp; Optimisation</div>
+        <p>Real-time spend &amp; cost-per-task tracking, budget caps, and smart routing of routine tasks to cost-efficient models.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="sec-head">
+        <h2>Track 1 · Individual AI Upskill &amp; Reskill</h2>
+        <span class="sec-tag">Bottom-Up · Role-Based Adoption · Up to 25 pax / batch</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:27%">Programme</th>
+            <th style="width:20%" class="num">Fee / Format</th>
+            <th>Deliverable &amp; Strategic Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="bold">Role-Based AI Workshop<br><span class="muted">Up to 25 pax / day · HRDC-claimable</span></td>
+            <td class="num bold">RM 13,000 / day</td>
+            <td>Hands-on AI workflows by function (Ops, Business, Tech) + <strong>Month 1 QCode free</strong> <em>(RM 1,924 value waived on QCode-selected models)</em>. Replaces shadow AI with governed daily habits.</td>
+          </tr>
+          <tr>
+            <td class="bold">AI Champions &amp; Reskilling<br><span class="muted">Leads &amp; power users (optional)</span></td>
+            <td class="num bold">RM 13,000 / day<br><span class="muted">or bundled in Track 2</span></td>
+            <td>Equips internal champions to curate team prompt libraries, validate outputs, and sustain peer adoption alongside Track 2 delivery—ensuring capability stays in-house.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>Track 2 · Enterprise AI Readiness (6-Mo+ Retainer)</h2>
+        <span class="sec-tag">Top-Down · OPEX Monthly Retainer · 45 MD Indicative Cap</span>
+      </div>
+
+      <div class="rate-strip">
+        <div class="rate-box">
+          <div class="rate-label">Standard FDE Rate</div>
+          <div class="rate-val"><span class="strike">RM 1,800</span> <span class="rate-sub">/ MD</span></div>
+          <div class="rate-sub">Standard 6-mo fee (45 MD): RM 81,000</div>
+        </div>
+        <div class="rate-box highlight">
+          <div class="rate-label">6-Mo+ Retainer Rate (10% Off)</div>
+          <div class="rate-val">RM 1,620 <span class="rate-sub">/ MD</span></div>
+          <div class="rate-sub">Commitment savings: RM 8,100 over 6 months</div>
+        </div>
+        <div class="rate-box highlight">
+          <div class="rate-label">6-Month OPEX Net Cap (45 MD)</div>
+          <div class="rate-val">RM 72,900</div>
+          <div class="rate-sub">Extendable for 6–12+ mo horizons</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%">Phase &amp; Window</th>
+            <th style="width:14%" class="num">Effort Cap</th>
+            <th>High-Level Scope &amp; Target Outcomes</th>
+            <th style="width:18%" class="num">Monthly / Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="bold">Phase 1 · Months 1–3<br><span class="muted">Gateway, Discovery &amp; PoC / MVP</span></td>
+            <td class="num bold">5 MD / mo<br><span class="muted">15 MD total</span></td>
+            <td>Deploy QCode with role policies, PII masking &amp; token caps; audit priority workflows &amp; data readiness; ship quick-win PoC and lock Phase 2 target goal.</td>
+            <td class="num bold">RM 8,100 / mo<br><span class="muted">RM 24,300 total</span></td>
+          </tr>
+          <tr>
+            <td class="bold">Phase 2 · Months 4–6<br><span class="muted">AI Workflows, Knowledge &amp; Pilot</span></td>
+            <td class="num bold">10 MD / mo<br><span class="muted">30 MD total</span></td>
+            <td>Build &amp; pilot priority AI workflows and enterprise knowledge base; integrate into daily tools; review token economics &amp; ROI via QCode to guide Phase 3+ scaling.</td>
+            <td class="num bold">RM 16,200 / mo<br><span class="muted">RM 48,600 total</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note-line">
+        <strong>OPEX Guardrails:</strong> Fixed monthly ceiling ensures budget predictability while priorities adapt monthly toward the agreed 6-mo+ high-level goal—no rigid change orders. Unused MDs do not carry forward; urgent sprints may <strong>advance MDs from future months</strong> or add top-up MDs (RM 1,800/MD).
+      </p>
+      <p class="note-line">
+        <strong>Infrastructure Exclusion:</strong> Track 2 excludes dedicated local LLM server or cloud hosting costs; deployment architecture (cloud vs. on-premise) is finalised once pilots stabilise.
+      </p>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>QCode AI Gateway · Governance &amp; Token Economics</h2>
+        <span class="sec-tag">B2B Master Billing · Cost-Per-Task &amp; Usage Caps (Month 2+)</span>
+      </div>
+      <div class="qcode-box">
+        <ul>
+          <li><strong>Platform Fee:</strong> RM 299 / mo <em>(10 users)</em> + RM 10 / extra user / mo</li>
+          <li><strong>Model Access:</strong> RM 59 / user <em>(open-weight)</em> <strong>or</strong> RM 10 / user <em>(BYOK)</em></li>
+          <li><strong>Governance:</strong> Single B2B invoice; role caps, audit &amp; cost optimisation.</li>
+        </ul>
+        <ul>
+          <li><strong>Month 1 (25 trainees):</strong> <strong>RM 0</strong> <em>(waived with RM 13k Workshop)</em></li>
+          <li><strong>Pilot (25 users, Mo 2+):</strong> <strong>RM 1,924 / mo</strong> <em>(open-weight)</em> · <strong>RM 699</strong> <em>(BYOK)</em></li>
+          <li><strong>Scale (100 users):</strong> <strong>RM 7,099 / mo</strong> <em>(open-weight)</em> · <strong>RM 2,199</strong> <em>(BYOK)</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="terms-mini">
+      <strong>Next Step &amp; Commercial Notes:</strong> Align on high-level 6-month+ goal, Batch 1 workshop date, and Client Discovery Champion. Fees exclude applicable taxes (if any) and third-party BYOK API token charges. Formal service schedule and payment milestones issued upon acceptance.
+    </div>
+
+    <div class="footer-grid">
+      <div class="sig-box">
+        <div class="sig-title">Accepted for [Client Organisation]</div>
+        <div class="sig-line"></div>
+        <div class="sig-meta"><span>Name &amp; Designation</span><span>Date</span></div>
+      </div>
+      <div class="sig-box">
+        <div class="sig-title">Accepted for Qinity</div>
+        <div class="sig-line"></div>
+        <div class="sig-meta"><span>Name &amp; Designation</span><span>Date</span></div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
